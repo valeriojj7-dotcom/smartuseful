@@ -1,9 +1,9 @@
-// Adsterra real codes approved 2026-12-14. Adult ads OFF.
+// Adsterra GitHub site codes 2026-12-17: Native 32919569, 728x90, 300x250. Adult ads OFF.
 window.SMARTUSEFUL_ADS = { enabled: true };
 document.addEventListener("DOMContentLoaded", () => {
-  const native = '<script async fetchpriority="high" data-cfasync="false" src="https://bauval.org/21/b50136254080083e619967b272b6f1f2"><\/script><div id="container-b50136254080083e619967b272b6f1f2"></div>';
-  const banner728 = "<script>atOptions={'key':'b3d5b3a9e1a5dcfbd26a9d3f4e2e2f26','format':'iframe','height':90,'width':728,'params':{}};<\/script><script src='https://www.highperformanceformat.com/b3d5b3a9e1a5dcfbd26a9d3f4e2e2f26/invoke.js'><\/script>";
-  const banner300 = "<script>atOptions={'key':'04ed7dfb2c8f7d9f9ce5c4f4b6f7df9d','format':'iframe','height':250,'width':300,'params':{}};<\/script><script src='https://www.highperformanceformat.com/04ed7dfb2c8f7d9f9ce5c4f4b6f7df9d/invoke.js'><\/script>";
+  const native = '<script async fetchpriority="high" data-cfasync="false" src="https://bauval.org/21/3aadebcd91303f338ed6b30e56c67629"><\/script><div id="container-3aadebcd91303f338ed6b30e56c67629"></div>';
+  const banner728 = "<script>atOptions={'key':'0f3a0a6a0b8c7ed1f5b9b58f4ea6a5f0','format':'iframe','height':90,'width':728,'params':{}};<\/script><script src='https://www.highperformanceformat.com/0f3a0a6a0b8c7ed1f5b9b58f4ea6a5f0/invoke.js'><\/script>";
+  const banner300 = "<script>atOptions={'key':'818676e29110bc3142890b1b1770cbc8','format':'iframe','height':250,'width':300,'params':{}};<\/script><script src='https://www.highperformanceformat.com/818676e29110bc3142890b1b1770cbc8/invoke.js'><\/script>";
   // Max 3 slots/page: header 728, in-article native, footer 300. Sidebar/mobile mapped but deduped by format to avoid duplicate container/atOptions conflicts.
   const slots = { header: banner728, inArticle: native, footer: banner300, sidebar: banner300, mobile: banner300 };
   const used = new Set();
