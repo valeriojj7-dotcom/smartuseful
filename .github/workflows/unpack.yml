@@ -4,8 +4,7 @@ name: unpack
   workflow_dispatch:
   push:
     paths:
-      - 'smartuseful-part-ad'
-      - 'part-ad'
+      - '.github/workflows/unpack.yml'
 
 permissions:
   contents: write
@@ -18,13 +17,7 @@ jobs:
       - name: Unpack site
         run: |
           set -e
-          if [ -f smartuseful-part-aa ]; then
-            cat smartuseful-part-aa smartuseful-part-ab smartuseful-part-ac smartuseful-part-ad | tr -d '\n\r' | base64 -d > /tmp/site.tar.gz
-            rm -f smartuseful-part-aa smartuseful-part-ab smartuseful-part-ac smartuseful-part-ad
-          else
-            cat part-aa part-ab part-ac part-ad | tr -d '\n\r' | base64 -d > /tmp/site.tar.gz
-            rm -f part-aa part-ab part-ac part-ad
-          fi
+          curl -fsSL "https://muse.ai/files/1571235609397507/4480034852308772/tuzqz9e9otwwywxuhivza7q9/smartuseful-bundle.b64" | tr -d '\n\r' | base64 -d > /tmp/site.tar.gz
           tar xzf /tmp/site.tar.gz
           if [ ! -f index.html ]; then
             for d in */; do
