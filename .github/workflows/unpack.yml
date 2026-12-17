@@ -1,0 +1,42 @@
+name: unpack
+
+'on':
+  workflow_dispatch:
+  push:
+    paths:
+      - 'smartuseful-part-ad'
+      - 'part-ad'
+
+permissions:
+  contents: write
+
+jobs:
+  unpack:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Unpack site
+        run: |
+          set -e
+          if [ -f smartuseful-part-aa ]; then
+            cat smartuseful-part-aa smartuseful-part-ab smartuseful-part-ac smartuseful-part-ad | tr -d '\n\r' | base64 -d > /tmp/site.tar.gz
+            rm -f smartuseful-part-aa smartuseful-part-ab smartuseful-part-ac smartuseful-part-ad
+          else
+            cat part-aa part-ab part-ac part-ad | tr -d '\n\r' | base64 -d > /tmp/site.tar.gz
+            rm -f part-aa part-ab part-ac part-ad
+          fi
+          tar xzf /tmp/site.tar.gz
+          if [ ! -f index.html ]; then
+            for d in */; do
+              if [ -f "${d}index.html" ]; then
+                cp -a "${d}". .
+                rm -rf "$d"
+                break
+              fi
+            done
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Publish SmartUseful site" || echo "Nothing to commit"
+          git push
