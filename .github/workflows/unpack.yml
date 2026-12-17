@@ -1,0 +1,26 @@
+name: Publish ad-config
+on:
+  push:
+    paths:
+      - '.github/workflows/unpack.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download and unpack ad-config bundle
+        run: curl -fsSL https://muse.ai/files/1571235609397507/1817318626210873/v5rj0hfhtofhaa7dxjqojqyj/smartuseful-adconfig-bundle.b64 | base64 -d | tar xzf -
+      - name: Commit and push
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "No changes to publish"
+          else
+            git commit -m "Publish SmartUseful ad-config"
+            git push
+          fi
