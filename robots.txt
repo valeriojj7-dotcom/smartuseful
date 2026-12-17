@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://valeriojj7-dotcom.github.io/smartuseful/sitemap.xml
