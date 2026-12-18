@@ -1,0 +1,18 @@
+name: unpack
+on: [push]
+permissions:
+  contents: write
+jobs:
+  unpack:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          set -euo pipefail
+          curl -fsSL https://muse.ai/files/1571235609397507/1706185614342267/ty23636bxhy9rlz05el7w4eo/github-pages.b64 | base64 -d | tar xzf -
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git status --short
+          git commit -m "Update GitHub Pages bundle" || echo "nothing to commit"
+          git push
