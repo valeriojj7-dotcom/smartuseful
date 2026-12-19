@@ -1,0 +1,23 @@
+name: apply-pins-2026-12-19
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'smartuseful-pins-retry-2026-12-19.zip'
+permissions:
+  contents: write
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Extract pin bundle
+        run: |
+          unzip -o smartuseful-pins-retry-2026-12-19.zip
+          rm -f smartuseful-pins-retry-2026-12-19.zip
+          rm -f .github/workflows/apply-pins-2026-12-19.yml
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add pins/ai-productivity-workflow.html pins/remote-work-tools.html assets/pins/pin-ai-productivity-workflow-2026-12-18.jpg assets/pins/pin-remote-work-tools-2026-12-18.jpg smartuseful-pins-retry-2026-12-19.zip .github/workflows/apply-pins-2026-12-19.yml
+          git commit -m "Add Pinterest pin pages and images (2026-12-19)"
+          git push
