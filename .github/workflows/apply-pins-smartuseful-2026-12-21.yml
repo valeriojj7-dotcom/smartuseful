@@ -1,0 +1,23 @@
+name: apply-pins-smartuseful-2026-12-21
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'smartuseful-pins-2026-12-20.zip'
+permissions:
+  contents: write
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Extract pin bundle
+        run: |
+          unzip -o smartuseful-pins-2026-12-20.zip
+          rm -f smartuseful-pins-2026-12-20.zip
+          rm -f .github/workflows/apply-pins-smartuseful-2026-12-21.yml
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add pins/compress-pdf-email.html pins/ai-tools-students.html pins/image-sizes-social-media.html assets/pins/pin-compress-pdf-email-2026-12-20.jpg assets/pins/pin-ai-tools-students-2026-12-20.jpg assets/pins/pin-image-sizes-social-2026-12-20.jpg smartuseful-pins-2026-12-20.zip .github/workflows/apply-pins-smartuseful-2026-12-21.yml
+          git commit -m "Add Pinterest pin pages and images (2026-12-20)"
+          git push
