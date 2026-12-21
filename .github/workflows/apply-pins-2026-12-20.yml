@@ -3,7 +3,7 @@ on:
   workflow_dispatch:
   push:
     paths:
-      - 'smartuseful-pins-2026-12-20.zip'
+      - 'pins-bundle-2026-12-20-web.zip'
 permissions:
   contents: write
 jobs:
@@ -13,11 +13,11 @@ jobs:
       - uses: actions/checkout@v4
       - name: Extract pin bundle
         run: |
-          unzip -o smartuseful-pins-2026-12-20.zip
-          rm -f smartuseful-pins-2026-12-20.zip
+          unzip -o pins-bundle-2026-12-20-web.zip
+          rm -f pins-bundle-2026-12-20-web.zip
           rm -f .github/workflows/apply-pins-2026-12-20.yml
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add pins/luz-led-sensor.html pins/organizador-temperos.html pins/removedor-cotao.html assets/pins/pin-luz-led-sensor-2026-12-19.jpg assets/pins/pin-organizador-temperos-2026-12-20.jpg assets/pins/pin-removedor-cotao-2026-12-20.jpg smartuseful-pins-2026-12-20.zip .github/workflows/apply-pins-2026-12-20.yml
+          git add pins/luz-led-sensor.html pins/organizador-temperos.html pins/removedor-cotao.html assets/pins/pin-luz-led-sensor-2026-12-19.jpg assets/pins/pin-organizador-temperos-2026-12-20.jpg assets/pins/pin-removedor-cotao-2026-12-20.jpg
           git commit -m "Add Pinterest pin pages and images (2026-12-20)"
           git push
